@@ -45,6 +45,25 @@ This project is a plugin that supports ChatGPT running on JetBrains series IDE.
   <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "ChatGPT"</kbd> >
   <kbd>Install Plugin</kbd>
 
+# Which tab should you use?
+
+The ChatGPT tool window has three tabs — ChatGPT, GPT-3.5-Turbo and Online ChatGPT
+(`MyToolWindowFactory`) — and they differ in how you authenticate (asked for in #248):
+
+- **ChatGPT**: authenticates with the `accessToken` of your logged-in chat.openai.com
+  web account (Settings > Tools > OpenAI > ChatGPT, then the "Get Token" flow) and
+  keeps the conversation history in the IDE via `ConversationManager`. Choose this if
+  you have a ChatGPT web account (email/password login).
+- **GPT-3.5-Turbo**: authenticates with the `apiKey` of your OpenAI platform account
+  (Settings > Tools > OpenAI > GPT 3.5 Turbo) and posts to the official OpenAI API
+  endpoint `https://api.openai.com/v1/chat/completions`; no web login is involved.
+  This tab is defined by that access type, not by a model version: the plain request
+  defaults to `gpt-3.5-turbo`, and the settings page offers a model combo box
+  (`gpt35Model`) used for the context-enabled request.
+- **Online ChatGPT**: opens the real chat.openai.com page inside the IDE (embedded
+  JCEF browser). You sign in on the embedded web page itself; no access token or API
+  key is configured here. It requires an IDE whose JVM supports JCEF.
+
 # Getting Started
 
 Please see the document: [https://chatgpt.gold/getting-started/](https://chatgpt.gold/getting-started/)
